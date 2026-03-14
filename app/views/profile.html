@@ -7,25 +7,46 @@
   <title>Profile — {{USERNAME}}</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
-    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
-    nav a { color: #0f0; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    h1 { margin-bottom: 16px; color: #0f0; }
-    .field { margin-bottom: 10px; }
-    .field span.label { color: #aaa; }
-    .field span.value { color: #eee; }
-    a.link { color: #0f0; margin-top: 12px; display: inline-block; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; color: #333; }
+    nav { background: #fff; padding: 14px 32px; display: flex; gap: 24px; align-items: center; border-bottom: 2px solid #e8e8e8; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    nav a { color: #444; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+    nav a:hover { background: #e9f0ff; color: #1a73e8; }
+    .container { max-width: 520px; margin: 60px auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { margin-bottom: 24px; color: #1a1a1a; font-size: 24px; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; background: #e9f0ff; color: #1a73e8; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+    .field { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; }
+    .field:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field .label { color: #888; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .field .value { color: #222; font-size: 16px; }
+    .edit-btn { display: inline-block; margin-top: 24px; padding: 10px 24px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+    .edit-btn:hover { background: #1557b0; }
   </style>
 </head>
 <body>
   {{NAV}}
-  <h1>User Profile</h1>
-  <div class="field"><span class="label">Username: </span><span class="value">{{USERNAME}}</span></div>
-  <div class="field"><span class="label">Email: </span><span class="value">{{EMAIL}}</span></div>
-  <div class="field"><span class="label">Display Name: </span><span class="value">{{DISPLAY_NAME}}</span></div>
-  <div class="field"><span class="label">Bio: </span><span class="value">{{BIO}}</span></div>
-  <br>
-  <a class="link" href="/edit?id={{USER_ID}}&session={{SESSION}}">Edit Profile</a>
+  <div class="container">
+    <div class="card">
+      <div class="avatar">{{USERNAME}}</div>
+      <h1>{{DISPLAY_NAME}}</h1>
+      <div class="field">
+        <div class="label">Username</div>
+        <div class="value">{{USERNAME}}</div>
+      </div>
+      <div class="field">
+        <div class="label">Email</div>
+        <div class="value">{{EMAIL}}</div>
+      </div>
+      <div class="field">
+        <div class="label">Display Name</div>
+        <div class="value">{{DISPLAY_NAME}}</div>
+      </div>
+      <div class="field">
+        <div class="label">Bio</div>
+        <div class="value">{{BIO}}</div>
+      </div>
+      <a class="edit-btn" href="/edit?id={{USER_ID}}&session={{SESSION}}">Edit Profile</a>
+    </div>
+  </div>
 </body>
 </html>

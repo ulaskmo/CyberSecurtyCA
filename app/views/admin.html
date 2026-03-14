@@ -7,30 +7,39 @@
   <title>Admin Panel</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
-    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
-    nav a { color: #0f0; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    h1 { margin-bottom: 16px; color: #f44; }
-    table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 700px; }
-    th, td { border: 1px solid #333; padding: 8px 12px; text-align: left; }
-    th { background: #222; color: #0f0; }
-    .warning { color: #f44; margin-bottom: 12px; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; color: #333; }
+    nav { background: #fff; padding: 14px 32px; display: flex; gap: 24px; align-items: center; border-bottom: 2px solid #e8e8e8; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    nav a { color: #444; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: background 0.2s, color 0.2s; }
+    nav a:hover { background: #e9f0ff; color: #1a73e8; }
+    .container { max-width: 760px; margin: 60px auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { margin-bottom: 8px; color: #1a1a1a; font-size: 24px; }
+    .warning { color: #d93025; margin-bottom: 20px; font-size: 14px; background: #fce8e6; padding: 10px 14px; border-radius: 8px; display: inline-block; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    th, td { padding: 12px 16px; text-align: left; font-size: 14px; }
+    th { background: #f9fafb; color: #888; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #eee; }
+    td { border-bottom: 1px solid #f0f0f0; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f9fafb; }
   </style>
 </head>
 <body>
   {{NAV}}
-  <h1>Admin Panel</h1>
-  <p class="warning">All registered users and credentials:</p>
-  <table>
-    <tr>
-      <th>ID</th>
-      <th>Username</th>
-      <th>Password</th>
-      <th>Email</th>
-      <th>Display Name</th>
-    </tr>
-    {{USER_ROWS}}
-  </table>
+  <div class="container">
+    <div class="card">
+      <h1>Admin Panel</h1>
+      <p class="warning">All registered users and credentials</p>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Password</th>
+          <th>Email</th>
+          <th>Display Name</th>
+        </tr>
+        {{USER_ROWS}}
+      </table>
+    </div>
+  </div>
 </body>
 </html>
