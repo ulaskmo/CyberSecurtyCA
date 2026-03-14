@@ -1,0 +1,37 @@
+<!-- TODO: sanitize search query to prevent reflected XSS -->
+<!-- TODO: use prepared statements for search query -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Users</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
+    nav a { color: #0f0; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { margin-bottom: 16px; color: #0f0; }
+    form { max-width: 400px; display: flex; gap: 8px; margin-bottom: 16px; }
+    input { flex: 1; padding: 8px; background: #222; border: 1px solid #444; color: #eee; font-family: monospace; }
+    button { padding: 8px 16px; background: #0f0; color: #111; border: none; cursor: pointer; font-family: monospace; font-weight: bold; }
+    button:hover { background: #0c0; }
+    table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 600px; }
+    th, td { border: 1px solid #333; padding: 8px 12px; text-align: left; }
+    th { background: #222; color: #0f0; }
+    td a { color: #0f0; }
+    .error { color: #f44; }
+    .query { color: #0f0; }
+  </style>
+</head>
+<body>
+  {{NAV}}
+  <h1>Search Users</h1>
+  <form method="GET" action="/search">
+    <input type="text" name="q" placeholder="Search by username..." value="{{SEARCH_QUERY}}">
+    <button type="submit">Search</button>
+  </form>
+  <p>Results for: <span class="query">{{SEARCH_QUERY}}</span></p>
+  {{RESULTS}}
+</body>
+</html>

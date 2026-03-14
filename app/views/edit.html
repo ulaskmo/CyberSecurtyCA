@@ -1,0 +1,41 @@
+<!-- TODO: check that logged-in user owns this profile (IDOR) -->
+<!-- TODO: sanitize input before saving to prevent stored XSS -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile — {{USERNAME}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
+    nav a { color: #0f0; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { margin-bottom: 16px; color: #0f0; }
+    form { max-width: 400px; }
+    label { display: block; margin-top: 12px; color: #aaa; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 4px; background: #222; border: 1px solid #444; color: #eee; font-family: monospace; }
+    textarea { height: 80px; resize: vertical; }
+    button { margin-top: 16px; padding: 10px 24px; background: #0f0; color: #111; border: none; cursor: pointer; font-family: monospace; font-weight: bold; }
+    button:hover { background: #0c0; }
+    .error { color: #f44; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  {{NAV}}
+  <h1>Edit Profile</h1>
+  {{MESSAGE}}
+  <form method="POST" action="/edit">
+    <input type="hidden" name="id" value="{{USER_ID}}">
+    <label>Username (read-only)</label>
+    <input type="text" value="{{USERNAME}}" disabled>
+    <label>Email</label>
+    <input type="text" name="email" value="{{EMAIL}}">
+    <label>Display Name</label>
+    <input type="text" name="display_name" value="{{DISPLAY_NAME}}">
+    <label>Bio</label>
+    <textarea name="bio">{{BIO}}</textarea>
+    <button type="submit">Save Changes</button>
+  </form>
+</body>
+</html>

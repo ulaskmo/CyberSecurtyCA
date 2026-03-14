@@ -1,0 +1,31 @@
+<!-- TODO: verify user owns this profile before displaying -->
+<!-- TODO: escape display_name and bio to prevent stored XSS -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile — {{USERNAME}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
+    nav a { color: #0f0; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { margin-bottom: 16px; color: #0f0; }
+    .field { margin-bottom: 10px; }
+    .field span.label { color: #aaa; }
+    .field span.value { color: #eee; }
+    a.link { color: #0f0; margin-top: 12px; display: inline-block; }
+  </style>
+</head>
+<body>
+  {{NAV}}
+  <h1>User Profile</h1>
+  <div class="field"><span class="label">Username: </span><span class="value">{{USERNAME}}</span></div>
+  <div class="field"><span class="label">Email: </span><span class="value">{{EMAIL}}</span></div>
+  <div class="field"><span class="label">Display Name: </span><span class="value">{{DISPLAY_NAME}}</span></div>
+  <div class="field"><span class="label">Bio: </span><span class="value">{{BIO}}</span></div>
+  <br>
+  <a class="link" href="/edit?id={{USER_ID}}&session={{SESSION}}">Edit Profile</a>
+</body>
+</html>

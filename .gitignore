@@ -1,0 +1,4 @@
+node_modules/
+app/app.db
+app/app.db-shm
+app/app.db-wal

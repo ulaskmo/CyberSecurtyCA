@@ -1,0 +1,36 @@
+<!-- TODO: add authentication check to admin page -->
+<!-- TODO: do not display plaintext passwords -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
+    nav a { color: #0f0; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { margin-bottom: 16px; color: #f44; }
+    table { border-collapse: collapse; margin-top: 12px; width: 100%; max-width: 700px; }
+    th, td { border: 1px solid #333; padding: 8px 12px; text-align: left; }
+    th { background: #222; color: #0f0; }
+    .warning { color: #f44; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  {{NAV}}
+  <h1>Admin Panel</h1>
+  <p class="warning">All registered users and credentials:</p>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Password</th>
+      <th>Email</th>
+      <th>Display Name</th>
+    </tr>
+    {{USER_ROWS}}
+  </table>
+</body>
+</html>

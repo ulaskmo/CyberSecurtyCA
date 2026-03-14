@@ -1,0 +1,39 @@
+<!-- TODO: hash passwords before storing -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    nav { background: #222; padding: 10px 16px; margin-bottom: 24px; display: flex; gap: 16px; }
+    nav a { color: #0f0; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { margin-bottom: 16px; color: #0f0; }
+    form { max-width: 360px; }
+    label { display: block; margin-top: 12px; color: #aaa; }
+    input { width: 100%; padding: 8px; margin-top: 4px; background: #222; border: 1px solid #444; color: #eee; font-family: monospace; }
+    button { margin-top: 16px; padding: 10px 24px; background: #0f0; color: #111; border: none; cursor: pointer; font-family: monospace; font-weight: bold; }
+    button:hover { background: #0c0; }
+    .error { color: #f44; margin-top: 8px; }
+    a.link { color: #0f0; margin-top: 12px; display: inline-block; }
+  </style>
+</head>
+<body>
+  {{NAV}}
+  <h1>Register</h1>
+  {{MESSAGE}}
+  <form method="POST" action="/register">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Password</label>
+    <!-- TODO: add password strength requirements -->
+    <input type="text" name="password" required>
+    <label>Email</label>
+    <input type="text" name="email" required>
+    <button type="submit">Register</button>
+  </form>
+  <a class="link" href="/login">Already have an account? Login</a>
+</body>
+</html>
